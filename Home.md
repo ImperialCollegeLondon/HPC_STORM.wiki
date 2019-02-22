@@ -11,35 +11,35 @@ The HPC_STORM code in this repo has the following features.
 
 From your home directory type:
 
-git clone https://github.com/ImperialCollegeLondon/HPC_STORM/ -b master
+-bash-4.2$ git clone https://github.com/ImperialCollegeLondon/HPC_STORM/ -b master
  
 and make a symbolic link to the scripts in your home directory with
 
-ln -s ~/HPC_STORM/Localisation/ ~
+-bash-4.2$ ln -s ~/HPC_STORM/Localisation/ ~
 
 Once set up as a link to the git repository you can now always update to the latest version with
 
-cd ~/HPC_STORM; git pull
+-bash-4.2$ cd ~/HPC_STORM; git pull
 
 **To run**
 
-As  result of 1) you now have to give the script the path to your dataset, it should work with relative paths.
+You now have to give the script the path to your dataset, it should work with relative paths.
 
-To run the code run e.g.
+To run the code type for example
 
 2D example from a local directory 
-~/Localisation/LAUNCH_localise.sh ./A1_640_HHcube_3D_proc1/A1_640_HHcube_3D_1_MMStack_Pos0.ome.tif 
+-bash-4.2$ ~/Localisation/LAUNCH_localise.sh ./A1_640_HHcube_3D_proc1/A1_640_HHcube_3D_1_MMStack_Pos0.ome.tif 
 
 2D example from data in project space
-~/Localisation/LAUNCH_localise.sh /RDS/project/easystorm/live/A1_640_HHcube_3D_proc1/A1_640_HHcube_3D_1_MMStack_Pos0.ome.tif
+-bash-4.2$ ~/Localisation/LAUNCH_localise.sh /RDS/project/easystorm/live/A1_640_HHcube_3D_proc1/A1_640_HHcube_3D_1_MMStack_Pos0.ome.tif
 
 For 3D (whatever the path) just add the name of the Cailbration file as a second argument (N.B this file MUST be in the same Dir as the .ome.tifs)
-~/Localisation//LAUNCH_localise.sh ./A1_640_HHcube_3D_proc1/A1_640_HHcube_3D_1_MMStack_Pos0.ome.tif beads_640_HH_2
+-bash-4.2$ ~/Localisation//LAUNCH_localise.sh ./A1_640_HHcube_3D_proc1/A1_640_HHcube_3D_1_MMStack_Pos0.ome.tif beads_640_HH_2
 
-As a result of 2) you will be prompted to enter a lateral resolution
+You will be prompted f or any simple post-processing that you might like to run and to enter a lateral resolution
 If you don’t want Preview images just enter 0 here.
 
-If you wish to process any dataset in batch mode 3) simply add a “-b” as an extra argument at the end of the command.
+If you wish to process any dataset in batch mode simply add a “-b” as an extra argument at the end of the command.
 
 Using the Tab key to autocomplete the path.  Look in ~/../projects for project spaces. 
 
@@ -55,3 +55,7 @@ For this reason it can be a good idea to run your launch script from within a su
 **IMPORTANT Points to Note**
 
 This code cannot handle spaces anywhere in the path I’m afraid!!
+
+Use the bbs commands qstat etc to monitor progress.
+
+The scripts will run with fiji version 2016-05-23 .  This is largely for compatibility of the macros with the thunderstorm plugin.
